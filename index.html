@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand Season athlete playbook</title>
+<meta name="claude:search" content="A free app for athletes who want to grow a social media presence and earn brand deals. It has daily motivation, short lessons with action steps, a weekly post checklist, and tools for engagement rate, pricing, pitches and disclosures. It looks like a sporty mobile training app.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* court-blue header, orange action, bottom tab bar, one column */
+:root{--bg:#eef2f8;--card:#fff;--ink:#101a33;--mute:#56617c;--line:#d5dceb;--blue:#1b3fbf;--orange:#c8430a;--on:#fff;--display:'Barlow Condensed',Impact,sans-serif;--body:'Barlow',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1326;--card:#172039;--ink:#eef2fc;--mute:#a5b0cc;--line:#2c3859;--blue:#3556d8;--orange:#ff8a4c;--on:#10162b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1326;--card:#172039;--ink:#eef2fc;--mute:#a5b0cc;--line:#2c3859;--blue:#3556d8;--orange:#ff8a4c;--on:#10162b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--body);padding-bottom:84px}
+h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0 0 8px;text-wrap:balance}h2{font-size:30px;margin-top:22px}h3{font-size:23px}p{margin:0 0 10px}
+.wrap{max-width:620px;margin:auto;padding:0 16px}
+header{background:var(--blue);color:#fff;padding:20px 0 18px}header h1{font:italic 800 42px/1 var(--display);margin:0;text-transform:uppercase}
+.bar{height:8px;background:#ffffff40;border-radius:9px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#ffb08a}
+.card,details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.quote{border-left:6px solid var(--orange)}.quote p{font:800 29px/1.1 var(--display);margin:0 0 10px}
+button{font:700 16px var(--body);border:0;border-radius:8px;background:var(--orange);color:var(--on);padding:11px 16px;cursor:pointer}
+button.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+label{display:block;font-weight:600;margin:10px 0 4px}input,textarea,select{width:100%;font:16px var(--body);padding:10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:500;margin:12px 0}.check input{width:22px;height:22px;flex:none;accent-color:var(--orange)}
+summary{cursor:pointer;font:800 22px/1.15 var(--display)}summary small{display:block;font:500 14px var(--body);color:var(--mute)}details[open] summary{margin-bottom:10px}
+.out{white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:12px;margin:12px 0}.mute{color:var(--mute);font-size:15px}.big{font:800 40px var(--display);color:var(--orange)}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;color:var(--mute);padding:12px 2px;font-size:15px}nav button[aria-current]{color:var(--orange);box-shadow:inset 0 3px var(--orange)}
+[hidden]{display:none!important}a{color:inherit}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Brand Season</h1><div id="prog">Your off-field training plan</div><div class="bar"><i id="fill"></i></div></div></header>
+<main class="wrap">
+<section id="today">
+ <h2>Today's pep talk</h2>
+ <div class="card quote"><p id="q">Your sport gets their attention. Your character keeps it.</p><button class="alt" id="nq">Give me another</button></div>
+ <h2>Daily reps</h2><p class="mute">15 minutes. These reset each day.</p><div class="card" id="daily"></div>
+ <p class="big" id="streak"></p>
+ <h2>This week's posts</h2><div class="card" id="week"></div>
+</section>
+<section id="lessons" hidden><h2>The playbook</h2><p class="mute">Read one, do the rep, mark it done.</p><div id="list"></div></section>
+<section id="tools" hidden>
+ <h2>Engagement rate</h2><div class="card">
+  <label for="f">Followers</label><input id="f" type="number" min="0" inputmode="numeric">
+  <label for="e">Average likes + comments + shares + saves per post</label><input id="e" type="number" min="0" inputmode="numeric">
+  <p class="big" id="er">–</p><p class="mute">Average your last 10 posts, then track this monthly against yourself.</p></div>
+ <h2>Price a deal</h2><div class="card">
+  <label for="h">Hours of work (planning, filming, editing)</label><input id="h" type="number" min="0" inputmode="decimal">
+  <label for="r">Your hourly rate ($)</label><input id="r" type="number" min="0" inputmode="decimal">
+  <label for="u">Can the brand reuse your content in its own ads?</label><select id="u"><option value="0">No, my page only</option><option value="0.3">Yes, for a few months</option><option value="0.75">Yes, for a year or more</option></select>
+  <label for="x">Exclusive (no rival brands)?</label><select id="x"><option value="0">No</option><option value="0.25">Yes</option></select>
+  <p class="big" id="price">–</p><p class="mute">A rough starting point for negotiating, not a market rate. The add-ons are this app's rule of thumb.</p></div>
+ <h2>Pitch a brand</h2><div class="card">
+  <label for="pn">Your name</label><input id="pn">
+  <label for="ps">Sport and team or level</label><input id="ps" placeholder="soccer midfielder, club U19">
+  <label for="pb">Brand</label><input id="pb">
+  <label for="pw">Why you really like them</label><input id="pw" placeholder="I've trained in your socks all season">
+  <label for="pi">Your idea</label><input id="pi" placeholder="a 3-video game day series">
+  <div class="out" id="pitch"></div><button data-copy="pitch">Copy pitch</button></div>
+ <h2>Disclosure line</h2><div class="card">
+  <label for="db">Brand</label><input id="db">
+  <label for="dt">What did you get?</label><select id="dt"><option value="paid">Money</option><option value="gift">Free product</option><option value="disc">A discount</option><option value="aff">Commission from my link or code</option></select>
+  <div class="out" id="disc"></div><button data-copy="disc">Copy line</button>
+  <p class="mute">Put it at the start of the caption. In videos, also say it and show it on screen. Use the platform's paid partnership label too.</p></div>
+</section>
+<section id="rules" hidden><h2>Before you sign</h2><p class="mute">U.S. rules as checked in December 2026. They change often, so confirm with your school. This is not legal or tax advice.</p>
+ <div class="card"><h3>High school</h3><p>Rules differ by state, and some states still bar deals. Ask your athletic director and state association before you accept anything, even free gear. Many states limit using your school's name or uniform.</p></div>
+ <div class="card"><h3>NCAA Division I</h3><p>Report outside NIL deals worth $600 or more in total to NIL Go within five business days. Some incoming freshmen and transfers get longer. <a href="https://www.collegesportscommission.org/focus-areas/nil/">College Sports Commission page</a></p><p>Deals need a real business purpose and reasonable pay. Other divisions and leagues: ask your compliance office.</p></div>
+ <div class="card"><h3>Everyone</h3><p>Disclose any money, free product or discount. Only praise what you have used and honestly like. <a href="https://ftc.gov/influencers">FTC influencer guide</a></p><p>Save part of every payment for taxes and keep records. In the U.S., $400 or more of net self-employment income generally means you must file.</p><p>International student? Talk to your international office first. NIL work can put your visa at risk.</p></div>
+ <div class="card"><h3>Red flags</h3><p>Walk away if a "brand" asks you to pay to join, wants your password, sends a check and asks for money back, or claims your name forever.</p><p>Under 18? A parent or guardian reads every message and contract, and comes to any meeting.</p></div>
+</section>
+</main>
+<nav aria-label="Sections"><button data-tab="today" aria-current="page">Today</button><button data-tab="lessons">Lessons</button><button data-tab="tools">Tools</button><button data-tab="rules">Rules</button></nav>
+<script>
+const $=i=>document.getElementById(i);
+let S={done:{},f:{},day:'',daily:{},week:'',wk:{},days:[]};
+try{Object.assign(S,JSON.parse(localStorage.getItem('brandseason')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('brandseason',JSON.stringify(S))}catch(e){}};
+const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const quotes=["Your sport gets their attention. Your character keeps it.","Nobody sees the first 100 reps. Post anyway.","Small audience, real trust. That is something a brand can use.","You are more than your stat line. Show it.","A quiet post is game film. Watch it, adjust, go again.","Build the name that outlasts your playing days.","Consistency beats one viral night.","Grades, health and team come first. The brand grows on top of them."];
+let qi=new Date().getDate()%quotes.length;const showQ=()=>$('q').textContent=quotes[qi];showQ();$('nq').onclick=()=>{qi=(qi+1)%quotes.length;showQ()};
+const lessons=[
+["Find your lane","Pick who you are beyond your sport.","People follow people. Choose 3 topics you could talk about for a year, such as training, recovery food and faith, fashion, gaming or school life.","Write your line: I'm a ___ who helps or entertains ___ with ___."],
+["Fix your profile","Win the first 3 seconds.","Use a clear face photo, the same handle everywhere, and a bio with your sport, your lane and a contact email. Pin your 3 best posts.","Update your bio and pins today."],
+["Post what travels","Hooks, stories and series.","Open with the most interesting moment. Show the process: early lifts, a comeback, a mistake you fixed. Repeatable series give people a reason to return.","Film one 20-second clip that starts mid-action."],
+["Grow on purpose","Community before follower count.","Answer comments. Leave thoughtful replies on teammates' and local accounts. Make collab posts. Never buy followers; brands can spot it and it damages trust.","Reply to 10 people and plan one collab."],
+["Protect your name","One post can cost a deal.","Skip locker room footage, other people's faces without permission, injury details your team hasn't released, and anything posted angry. Turn off location tags.","Scroll your old posts and archive anything you wouldn't show a sponsor."],
+["Build a media kit","Your one-page scouting report.","Include your bio, sport, audience size and location, engagement rate, content examples, past partners and contact email. Keep every number true.","Screenshot your audience stats and draft the page."],
+["Start local","Your first deals are close to home.","Gyms, restaurants, trainers and car washes value a known local face. Organic posts about places you already use show them what you can do.","List 10 businesses you actually visit."],
+["Pitch and follow up","Ask, clearly and politely.","Name what you like, offer a specific idea, and say what they get. Follow up once after a week. A no today can be a yes next season.","Send 3 pitches using the Tools tab."],
+["Read the deal","Know what you're giving away.","Check deliverables, dates, pay, payment timing, content reuse, exclusivity, cancellation and morals clauses. Get it in writing. Have a trusted adult or lawyer review it.","Make a one-page checklist from these terms."],
+["Deliver and repeat","Renewals are where money grows.","Post on time, disclose clearly, then send the brand a short recap with views, clicks and comments. Ask what would make a second round worth it.","Write a recap template now."]];
+function box(host,text,on,cb){const l=document.createElement('label');l.className='check';const c=document.createElement('input');c.type='checkbox';c.checked=!!on;c.id=host.id+'-'+host.children.length;c.onchange=()=>cb(c.checked);l.append(c,document.createTextNode(text));host.append(l)}
+function progress(){const n=lessons.filter((_,i)=>S.done[i]).length;$('prog').textContent=n+' of '+lessons.length+' lessons done';$('fill').style.width=n*10+'%'}
+lessons.forEach((L,i)=>{const d=document.createElement('details');d.innerHTML=`<summary>${i+1}. ${L[0]}<small>${L[1]}</small></summary><p>${L[2]}</p><p><b>Your rep:</b> ${L[3]}</p><button></button>`;const b=d.querySelector('button');const paint=()=>{b.textContent=S.done[i]?'Done ✓ (tap to undo)':'Mark done';b.className=S.done[i]?'alt':''};b.onclick=()=>{S.done[i]=!S.done[i];save();paint();progress()};paint();$('list').append(d)});
+const daily=["Post or draft one thing","Reply to comments and messages","Engage with 5 accounts in your lane","Jot down one content idea"];
+const weekly=["Training clip","Behind the scenes or game day","Personal story or lesson learned","Community, teammate or local business shout-out"];
+function streak(){let d=new Date(),n=0;if(!S.days.includes(key(d)))d.setDate(d.getDate()-1);while(S.days.includes(key(d))){n++;d.setDate(d.getDate()-1)}$('streak').textContent=n?n+'-day streak':'Finish all 4 to start a streak'}
+function lists(){const now=new Date(),t=key(now),m=new Date(now);m.setDate(m.getDate()-(m.getDay()+6)%7);
+ if(S.day!==t){S.day=t;S.daily={}}if(S.week!==key(m)){S.week=key(m);S.wk={}}
+ $('daily').textContent='';$('week').textContent='';
+ daily.forEach((x,i)=>box($('daily'),x,S.daily[i],v=>{if(S.day!==key(new Date())){lists();return}S.daily[i]=v;const all=daily.every((_,j)=>S.daily[j]);S.days=S.days.filter(k=>k!==S.day);if(all)S.days.push(S.day);save();streak()}));
+ weekly.forEach((x,i)=>box($('week'),x,S.wk[i],v=>{S.wk[i]=v;save()}));streak()}
+function calc(){const v=i=>$(i).value.trim(),n=i=>Math.max(0,parseFloat(v(i))||0);
+ $('er').textContent=n('f')&&v('e')!==''?(n('e')/n('f')*100).toFixed(1)+'%':'–';
+ const p=n('h')*n('r')*(1+ +v('u')+ +v('x'));$('price').textContent=p?'$'+Math.round(p).toLocaleString('en-US'):'–';
+ $('pitch').textContent=`Hi ${v('pb')||'[brand]'} team,\n\nI'm ${v('pn')||'[name]'}, ${v('ps')||'[sport and level]'}. ${v('pw')||'[why you like them]'}.\n\nI'd love to work together on ${v('pi')||'[your idea]'}. Could I send you my media kit?\n\nThanks,\n${v('pn')||'[name]'}`;
+ const b=v('db')||'[brand]';$('disc').textContent={paid:`Ad: ${b} paid me for this post.`,gift:`${b} gave me this product for free.`,disc:`${b} gave me a discount on this.`,aff:`Ad: I earn a commission if you buy from ${b} with my link or code.`}[v('dt')]}
+document.querySelectorAll('#tools input,#tools select').forEach(e=>{if(S.f[e.id]!=null)e.value=S.f[e.id];e.addEventListener('input',()=>{S.f[e.id]=e.value;save();calc()})});
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const t=b.textContent,el=$(b.dataset.copy);try{await navigator.clipboard.writeText(el.textContent);b.textContent='Copied'}catch(e){getSelection().selectAllChildren(el);b.textContent='Selected. Now copy it'}setTimeout(()=>b.textContent=t,2000)});
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==b.dataset.tab);document.querySelectorAll('[data-tab]').forEach(x=>x===b?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));scrollTo(0,0)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)lists()});
+lists();progress();calc();
+</script>
+</body>
+</html>
